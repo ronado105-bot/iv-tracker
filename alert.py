@@ -74,7 +74,7 @@ def evaluate(coin, snaps, price, iv, hours, sent):
             head = f"預警：逼近 {s['slot']} 快照的 {LIMIT_MULT}× {name}限"
             left = LIMIT_MULT * sg - abs(d)
             ref = f"{LIMIT_MULT}× {name}價位 {f(coin, c + sign * LIMIT_MULT * sg)}（還差 {f(coin, left)}）"
-            pri, tags = 4, ["warning"]
+            pri, tags = 5, ["warning"]
         else:
             head = f"碰到 {s['slot']} 快照的 {m}× {name}價位"
             ref = f"{m}× {name}價位 {f(coin, c + sign * m * sg)}"
