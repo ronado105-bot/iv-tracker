@@ -5,6 +5,10 @@ on:
     - cron: "*/5 20-23 * * *"
     - cron: "*/5 0-7 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "test or run"
+        default: "test"
 
 permissions:
   contents: write
@@ -21,7 +25,7 @@ jobs:
       - name: Check alerts
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 alert.py ${{ github.event_name == 'workflow_dispatch' && 'test' || '' }}
+        run: python3 alert.py ${{ inputs.mode == 'test' && 'test' || '' }}
       - name: Save alert state
         if: always()
         run: |
