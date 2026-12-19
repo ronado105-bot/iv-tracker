@@ -170,7 +170,7 @@ function render(s){
 }
 function recCard(r){
   const rows=[2,3,4,5].map(k=>{const m=k*r.sigma;return'<tr><td>'+k+'×</td><td class="dn num">'+fmt(r.price-m)+'</td><td class="up num">'+fmt(r.price+m)+'</td></tr>'}).join('');
-  return'<article class="rec"><div class="rh"><b>'+esc(r.date)+' · '+esc(r.slot)+'</b><span class="tag">'+(r.src==='auto'?'自動':'手動')+'</span>'+(r.src==='auto'?'':'<button class="x" data-id="'+esc(r.id)+'" aria-label="刪除">×</button>')+'</div><div class="rs num">現價 $'+fmt(r.price)+' · IV '+(r.iv!=null?Number(r.iv).toFixed(1)+'%':'—')+' · 1× ±'+fmt(r.sigma)+'</div><table>'+rows+'</table></article>';
+  return'<article class="rec"><div class="rh"><b>'+esc(r.date)+' · '+esc(r.slot)+'</b><span class="tag">'+(r.src==='auto'?'自動':'手動')+'</span>'+(r.src==='auto'?'':'<button class="x" data-id="'+esc(r.id)+'" aria-label="刪除">×</button>')+'</div><div class="rs num">現價 $'+fmt(r.price)+' · IV '+(r.iv!=null?Number(r.iv).toFixed(1)+'%':'—')+' · 1× ±'+fmt(r.sigma)+(r.ts?'<br>實際擷取 '+tpTime(new Date(r.ts))+'（台北）':'')+'</div><table>'+rows+'</table></article>';
 }
 function renderHist(){
   const all=remote.concat(local).filter(r=>r.coin===coin&&r.price>0&&r.sigma>0).sort((a,b)=>(b.date+' '+b.slot).localeCompare(a.date+' '+a.slot));

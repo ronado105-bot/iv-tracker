@@ -89,12 +89,28 @@ def snapshot(coin, now, slot):
     }
 
 
+def pick_slot(tpe, arg):
+    """auto：依台北時間判斷時段，不在 04:00 / 07:00 附近就回傳 None（避免延遲的排程把資料標錯時段）。
+    force：手動測試用，不管時間一律記錄。"""
+    if arg in ("04:00", "07:00"):
+        return arg
+    if arg == "force":
+        return "04:00" if tpe.hour < 6 else "07:00"
+    t = tpe.hour * 60 + tpe.minute
+    if 3 * 60 + 30 <= t < 5 * 60 + 30:
+        return "04:00"
+    if 6 * 60 + 30 <= t < 8 * 60 + 30:
+        return "07:00"
+    return None
+
+
 def main():
     now = datetime.now(timezone.utc)
-    if len(sys.argv) > 1 and sys.argv[1] in ("04:00", "07:00"):
-        slot = sys.argv[1]
-    else:
-        slot = "04:00" if now.astimezone(TPE).hour < 6 else "07:00"
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    slot = pick_slot(now.astimezone(TPE), arg)
+    if slot is None:
+        print("目前不在 04:00 / 07:00 的收集時段，略過")
+        sys.exit(0)
     hist = json.loads(OUT.read_text("utf-8")) if OUT.exists() else []
     have = {(r["date"], r["slot"], r["coin"]) for r in hist}
     failed = []
