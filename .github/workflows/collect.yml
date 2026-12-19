@@ -9,9 +9,17 @@ on:
     - cron: "10 23 * * *"
     - cron: "30 23 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "force or auto"
+        default: "force"
 
 permissions:
   contents: write
+
+concurrency:
+  group: collect-iv
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -19,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect IV snapshot
-        run: python3 collect.py
+        run: python3 collect.py ${{ inputs.mode == 'force' && 'force' || '' }}
       - name: Commit history.json
         if: always()
         run: |
