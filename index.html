@@ -208,7 +208,7 @@ function setCoin(c){
   renderHist();loadLive();
 }
 document.querySelectorAll('#coinSeg button').forEach(b=>b.onclick=()=>setCoin(b.dataset.coin));
-$('refresh').onclick=()=>{manualMode=false;$('status').textContent='載入中…';if(live&&liveOk)render(live);loadLive()};
+$('refresh').onclick=()=>{manualMode=false;$('status').textContent='載入中…';if(live&&liveOk)render(live);loadLive();loadRemote()};
 $('mSlot').onchange=setSlotHours;
 $('mFill').onclick=()=>{
   if(!live){$('mMsg').textContent='目前沒有即時資料';return}
@@ -241,6 +241,8 @@ $('mDate').value=tpDate(new Date());setSlotHours();
 document.querySelectorAll('#coinSeg button').forEach(b=>b.classList.toggle('on',b.dataset.coin===coin));
 renderHist();loadRemote();loadLive();
 setInterval(()=>{if(!document.hidden&&liveOk&&!manualMode)loadLive()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRemote()});
+setInterval(()=>{if(!document.hidden)loadRemote()},60000);
 window.__iv={atmIv,sigmaOf,render,getLive:()=>live};
 })();
 </script>
