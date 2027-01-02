@@ -1,4 +1,10 @@
 {
- "date": "2027-01-01",
- "sent": []
+ "date": "2027-01-02",
+ "sent": [
+  "BTC|04:00|2x|dn",
+  "BTC|04:00|3x|dn",
+  "BTC|04:00|early|dn",
+  "ETH|04:00|2x|dn",
+  "ETH|04:00|early|dn"
+ ]
 }
